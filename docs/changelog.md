@@ -10,6 +10,8 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 
 ## Unreleased
 
+- **Removed:** The public bundle catalog endpoint `GET data/bundle/` is no longer available. User profile responses from `GET data/user/` continue to include assigned wallets. (#26564)
+- **Changed:** Bundle detail and wallet assignment requests accept template IDs or existing legacy variant IDs as the bundle identifier. New `DURATION#…` IDs must be passed separately when assigning a duration: use `duration` for individual/CSV requests or `bundleDurationID` for bulk and GraphQL requests. (#26564)
 - **Added:** `routing.json` takes `cm`, the maximum cycling duration in minutes, like `wm` for walking. It applies to bicycles, the traveller's own or shared, but not to other micromobility. (#25710)
 - **Fixed:** The maximum walking duration `wm` now also applies to walking to and from taxis. (#25630)
 - **Fixed:** `routing.json` GET requests apply whole-number parameters sent with a decimal point, such as `wm=20.0`. Before, such values were ignored and the default used, which for `wm` means no walking limit. TripKit sends `wm` this way.
