@@ -12,7 +12,6 @@ nav:
   - Reference: /specs/
   - Changelog: changelog.md
   - Enterprise:
-      - Bundles and Wallets: enterprise/bundles-and-wallets.md
       - Push Notifications: enterprise/push.md
       - Trip URLs: enterprise/tripurls.md
       - Bookings: enterprise/bookings-api.md
