@@ -10,6 +10,10 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 
 ## Unreleased
 
+- **Removed:** Bundle and wallet responses no longer include `status`, `subscriptionFee` or `subscriptionDurationInDays`, including `GET data/bundle/`, `GET data/bundle/{id}` and bundles embedded in `GET data/user/`. Stop relying on these fields; a missing fee does not mean a free or pay-as-you-go wallet. Assigned wallets still report their dates in `currentBillingCycle`. See [Bundles and wallets](enterprise/bundles-and-wallets.md). (#26564)
+- **Changed:** Assigned wallets read their name, description and transport benefits from the current shared bundle definition. Editing that definition also affects existing assignments; assignment IDs, dates and funds are retained. (#26564)
+- **Changed:** Bundle listings can return duration IDs such as `DURATION#<uuid>`. Use the returned ID unchanged for detail lookups and URL-encode it as a path segment (`#` becomes `%23`). Existing legacy IDs remain supported. (#26564)
+
 - **Added:** `routing.json` takes `cm`, the maximum cycling duration in minutes, like `wm` for walking. It applies to bicycles, the traveller's own or shared, but not to other micromobility. (#25710)
 - **Fixed:** The maximum walking duration `wm` now also applies to walking to and from taxis. (#25630)
 - **Fixed:** `routing.json` GET requests apply whole-number parameters sent with a decimal point, such as `wm=20.0`. Before, such values were ignored and the default used, which for `wm` means no walking limit. TripKit sends `wm` this way.
