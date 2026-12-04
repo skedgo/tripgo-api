@@ -1146,6 +1146,7 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">#</a></h2>
 <ul>
+<li><strong>Removed:</strong> Bundle and wallet responses no longer include <code>status</code>, <code>subscriptionFee</code> or <code>subscriptionDurationInDays</code>, including <code>GET data/bundle/</code>, <code>GET data/bundle/{id}</code> and bundles embedded in <code>GET data/user/</code>. Stop relying on these fields; a missing fee does not mean a free or pay-as-you-go wallet. Assigned wallets still report their dates in <code>currentBillingCycle</code>. (#26564)</li>
 <li><strong>Fixed:</strong> <code>routing.json</code> could leave the search day's trip of an infrequent service, such as a bus that runs once a day, out of the results if it departed shortly before a leave-after time or arrived shortly after an arrive-by time. The group still listed the same service on other days. The search day's trip is now included. (#26628)</li>
 <li><strong>Added:</strong> <code>routing.json</code> takes <code>cm</code>, the maximum cycling duration in minutes, like <code>wm</code> for walking. It applies to bicycles, the traveller's own or shared, but not to other micromobility. (#25710)</li>
 <li><strong>Fixed:</strong> The maximum walking duration <code>wm</code> now also applies to walking to and from taxis. (#25630)</li>
