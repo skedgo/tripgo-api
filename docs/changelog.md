@@ -28,6 +28,10 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 
 - **Fixed:** Where a region's vehicle positions and real-time predictions come from separate sources, `departures.json`, `latest.json` and trips report `realTimeStatus: IS_REAL_TIME` for services with a predicted time, and `CANCELLED` for services cancelled in real time. Before, the status could stay `CAPABLE` or be left out even though a predicted time was returned, and such cancellations could be missed. (#26537)
 
+## 2026-11-25
+
+- **Fixed:** Halifax Transit in Halifax (`CA_NS_Halifax`) gets real-time. Before, its feed was dropped whenever it marked a trip as duplicated, so none of its services had real-time.
+
 ## 2026-11-24
 
 - **Added:** `routing.json` takes `cm`, the maximum cycling duration in minutes, like `wm` for walking. It applies to bicycles, the traveller's own or shared, but not to other micromobility. (#25710)
