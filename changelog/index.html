@@ -881,6 +881,55 @@
           </li>
           <li>
             <a
+              href="#2026-12-05"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-12-05</a
+            >
+          </li>
+          <li>
+            <a
+              href="#2026-12-03"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-12-03</a
+            >
+          </li>
+          <li>
+            <a
+              href="#2026-12-02"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-12-02</a
+            >
+          </li>
+          <li>
+            <a
+              href="#2026-11-28"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-11-28</a
+            >
+          </li>
+          <li>
+            <a
+              href="#2026-11-27"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-11-27</a
+            >
+          </li>
+          <li>
+            <a
+              href="#2026-11-25"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-11-25</a
+            >
+          </li>
+          <li>
+            <a
+              href="#2026-11-24"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-11-24</a
+            >
+          </li>
+          <li>
+            <a
               href="#2026-11-22"
               class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
               >2026-11-22</a
@@ -961,6 +1010,13 @@
               href="#2026-10-30"
               class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
               >2026-10-30</a
+            >
+          </li>
+          <li>
+            <a
+              href="#2026-10-29"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-10-29</a
             >
           </li>
           <li>
@@ -1146,15 +1202,40 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>Removed:</strong> Bundle and wallet responses no longer include <code>status</code>, <code>subscriptionFee</code> or <code>subscriptionDurationInDays</code>, including <code>GET data/bundle/</code>, <code>GET data/bundle/{id}</code> and bundles embedded in <code>GET data/user/</code>. Stop relying on these fields; a missing fee does not mean a free or pay-as-you-go wallet. Assigned wallets still report their dates in <code>currentBillingCycle</code>. (#26564)</li>
 <li><strong>Fixed:</strong> <code>routing.json</code> could leave the search day's trip of an infrequent service, such as a bus that runs once a day, out of the results if it departed shortly before a leave-after time or arrived shortly after an arrive-by time. The group still listed the same service on other days. The search day's trip is now included. (#26628)</li>
+<li><strong>Added:</strong> Four new regions in Provence-Alpes-Côte d'Azur: <code>FR_PAC_Marseille</code>, <code>FR_PAC_Toulon</code>, <code>FR_PAC_Nice</code> and <code>FR_PAC_Avignon</code>. Together they cover the area of <code>FR_PAC_RegionSud</code>, which stays available for now but will be removed in the future. They add Réseau Mistral in Toulon and Lignes d'Azur in Nice, both with real-time, and the region's ZOU Express and ZOU Proximité coaches. (#26670)</li>
+</ul>
+<h2 id="2026-12-05">2026-12-05<a class="headerlink" href="#2026-12-05" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Added:</strong> Four new regions in Hauts-de-France: <code>FR_HDF_Lille</code>, <code>FR_HDF_Arras</code>, <code>FR_HDF_Amiens</code> and <code>FR_HDF_SaintQuentin</code>. Together they cover the area of <code>FR_HDF_HautsDeFrance</code>, which stays available for now but will be removed in the future. They add local networks such as Transvilles, Stibus, TUC, Artis, Mouvéo, Corolis, TIC, TOHM, TUS and TUL, with real-time for Mouvéo and the Oise networks Corolis, TIC and TOHM. Applies to each region from its next data update. (#26672)</li>
+<li><strong>Added:</strong> Grand Rapids (<code>US_MI_GrandRapids</code>) includes Amtrak's Pere Marquette, the Muskegon Area Transit System (MATS) with real-time, and Macatawa Area Express (MAX) in Holland. The region now reaches a little further north to cover Muskegon. (#26696)</li>
+</ul>
+<h2 id="2026-12-03">2026-12-03<a class="headerlink" href="#2026-12-03" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Fixed:</strong> Some TransLink services in South East Queensland (<code>AU_QLD_Southern</code>) got no real-time, or real-time for only part of the trip, when TransLink's feed sent their stop times out of order. They now take real-time like other services. (#22052)</li>
+</ul>
+<h2 id="2026-12-02">2026-12-02<a class="headerlink" href="#2026-12-02" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Removed:</strong> Bundle and wallet responses no longer include <code>status</code>, <code>subscriptionFee</code> or <code>subscriptionDurationInDays</code>, including <code>GET data/bundle/</code>, <code>GET data/bundle/{id}</code> and bundles embedded in <code>GET data/user/</code>. Stop relying on these fields; a missing fee does not mean a free or pay-as-you-go wallet. Assigned wallets still report their dates in <code>currentBillingCycle</code>. (#26564)</li>
+</ul>
+<h2 id="2026-11-28">2026-11-28<a class="headerlink" href="#2026-11-28" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Fixed:</strong> <code>departures.json</code> includes real-time predictions that come from an operator's own real-time service rather than a GTFS-RT feed, such as in Leicester (<code>GB_ENG_Leicester</code>). Those departures now have <code>realTimeDeparture</code> and report <code>realTimeStatus: IS_REAL_TIME</code>; before, they only had timetable times and <code>CAPABLE</code>. The first request for a departure can still come back without the prediction while it's fetched; later requests include it. (#26537)</li>
+</ul>
+<h2 id="2026-11-27">2026-11-27<a class="headerlink" href="#2026-11-27" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Fixed:</strong> Where a region's vehicle positions and real-time predictions come from separate sources, <code>departures.json</code>, <code>latest.json</code> and trips report <code>realTimeStatus: IS_REAL_TIME</code> for services with a predicted time, and <code>CANCELLED</code> for services cancelled in real time. Before, the status could stay <code>CAPABLE</code> or be left out even though a predicted time was returned, and such cancellations could be missed. (#26537)</li>
+</ul>
+<h2 id="2026-11-25">2026-11-25<a class="headerlink" href="#2026-11-25" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Fixed:</strong> Halifax Transit in Halifax (<code>CA_NS_Halifax</code>) gets real-time. Before, its feed was dropped whenever it marked a trip as duplicated, so none of its services had real-time.</li>
+</ul>
+<h2 id="2026-11-24">2026-11-24<a class="headerlink" href="#2026-11-24" title="Permanent link">#</a></h2>
+<ul>
 <li><strong>Added:</strong> <code>routing.json</code> takes <code>cm</code>, the maximum cycling duration in minutes, like <code>wm</code> for walking. It applies to bicycles, the traveller's own or shared, but not to other micromobility. (#25710)</li>
 <li><strong>Fixed:</strong> The maximum walking duration <code>wm</code> now also applies to walking to and from taxis. (#25630)</li>
 <li><strong>Fixed:</strong> <code>routing.json</code> GET requests apply whole-number parameters sent with a decimal point, such as <code>wm=20.0</code>. Before, such values were ignored and the default used, which for <code>wm</code> means no walking limit. TripKit sends <code>wm</code> this way.</li>
 <li><strong>Fixed:</strong> Some motorway sections were missing from the road network, so driving trips along them took long detours. Applies to each region from its next data update. (#26587)</li>
-<li><strong>Fixed:</strong> Some TransLink services in South East Queensland (<code>AU_QLD_Southern</code>) got no real-time, or real-time for only part of the trip, when TransLink's feed sent their stop times out of order. They now take real-time like other services. (#22052)</li>
-<li><strong>Fixed:</strong> <code>departures.json</code> includes real-time predictions that come from an operator's own real-time service rather than a GTFS-RT feed, such as in Leicester (<code>GB_ENG_Leicester</code>). Those departures now have <code>realTimeDeparture</code> and report <code>realTimeStatus: IS_REAL_TIME</code>; before, they only had timetable times and <code>CAPABLE</code>. The first request for a departure can still come back without the prediction while it's fetched; later requests include it. (#26537)</li>
-<li><strong>Fixed:</strong> Where a region's vehicle positions and real-time predictions come from separate sources, <code>departures.json</code>, <code>latest.json</code> and trips report <code>realTimeStatus: IS_REAL_TIME</code> for services with a predicted time, and <code>CANCELLED</code> for services cancelled in real time. Before, the status could stay <code>CAPABLE</code> or be left out even though a predicted time was returned, and such cancellations could be missed. (#26537)</li>
 </ul>
 <h2 id="2026-11-22">2026-11-22<a class="headerlink" href="#2026-11-22" title="Permanent link">#</a></h2>
 <ul>
@@ -1213,6 +1294,10 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 <h2 id="2026-10-30">2026-10-30<a class="headerlink" href="#2026-10-30" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>Changed:</strong> Buses in Canberra (<code>AU_ACT_Canberra</code>) report bike access as unknown rather than allowed. Light rail and trains still allow bikes by default. This affects <code>bicycleAccessible</code>. (#26432)</li>
+</ul>
+<h2 id="2026-10-29">2026-10-29<a class="headerlink" href="#2026-10-29" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Fixed:</strong> Pittsburgh (<code>US_PA_Pittsburgh</code>) has current timetables for Pittsburgh Regional Transit again. They had expired on 24 October. (#26435)</li>
 </ul>
 <h2 id="2026-10-25">2026-10-25<a class="headerlink" href="#2026-10-25" title="Permanent link">#</a></h2>
 <ul>
