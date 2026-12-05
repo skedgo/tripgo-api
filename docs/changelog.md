@@ -11,6 +11,12 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 ## Unreleased
 
 - **Fixed:** `routing.json` could leave the search day's trip of an infrequent service, such as a bus that runs once a day, out of the results if it departed shortly before a leave-after time or arrived shortly after an arrive-by time. The group still listed the same service on other days. The search day's trip is now included. (#26628)
+- **Added:** Four new regions in Provence-Alpes-Côte d'Azur: `FR_PAC_Marseille`, `FR_PAC_Toulon`, `FR_PAC_Nice` and `FR_PAC_Avignon`. Together they cover the area of `FR_PAC_RegionSud`, which stays available for now but will be removed in the future. They add Réseau Mistral in Toulon and Lignes d'Azur in Nice, both with real-time, and the region's ZOU Express and ZOU Proximité coaches. (#26670)
+
+## 2026-12-05
+
+- **Added:** Four new regions in Hauts-de-France: `FR_HDF_Lille`, `FR_HDF_Arras`, `FR_HDF_Amiens` and `FR_HDF_SaintQuentin`. Together they cover the area of `FR_HDF_HautsDeFrance`, which stays available for now but will be removed in the future. They add local networks such as Transvilles, Stibus, TUC, Artis, Mouvéo, Corolis, TIC, TOHM, TUS and TUL, with real-time for Mouvéo and the Oise networks Corolis, TIC and TOHM. Applies to each region from its next data update. (#26672)
+- **Added:** Grand Rapids (`US_MI_GrandRapids`) includes Amtrak's Pere Marquette, the Muskegon Area Transit System (MATS) with real-time, and Macatawa Area Express (MAX) in Holland. The region now reaches a little further north to cover Muskegon. (#26696)
 
 ## 2026-12-03
 
@@ -96,6 +102,10 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 ## 2026-10-30
 
 - **Changed:** Buses in Canberra (`AU_ACT_Canberra`) report bike access as unknown rather than allowed. Light rail and trains still allow bikes by default. This affects `bicycleAccessible`. (#26432)
+
+## 2026-10-29
+
+- **Fixed:** Pittsburgh (`US_PA_Pittsburgh`) has current timetables for Pittsburgh Regional Transit again. They had expired on 24 October. (#26435)
 
 ## 2026-10-25
 
