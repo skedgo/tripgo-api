@@ -2530,6 +2530,12 @@ paths:
                               type: integer
                               description: "Time the departure/arrival time prediction\
                                 \ for this stop was made, in seconds since 1970."
+                            stopSequence:
+                              type: string
+                              description: |
+                                Which visit to this stop the prediction is for. Matches the `stopSequence` of a stop in `service.json`, so use it rather than `stopCode` to match predictions to the timetable when a service stops somewhere more than once, such as a loop that starts and ends at the same stop. Fall back to `stopCode` when it's missing.
+
+                                Opaque: only compare it for equality. Missing when the prediction couldn't be matched to the timetable.
                           description: |
                             List of those stops along this service *for which real-time information is available*. |
 
@@ -4985,6 +4991,12 @@ components:
         dropOffOnly:
           type: boolean
           description: This is 'true' if this stop is drop off only.
+        stopSequence:
+          type: string
+          description: |
+            Identifies this visit to the stop within its trip, also when the trip serves the stop more than once. Included in `service.json`, where it matches the `stopSequence` of the stops in `latest.json`.
+
+            Opaque: it's based on GTFS `stop_sequence` but isn't always equal to it, so only compare it for equality. Missing when unknown.
       example:
         bearing: 78
         code: 21105-6
