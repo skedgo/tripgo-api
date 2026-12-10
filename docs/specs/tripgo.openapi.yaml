@@ -2626,9 +2626,7 @@ paths:
                     $ref: '#/components/schemas/ModeInfo'
                   realTimeStatus:
                     type: string
-                    description: "Indicator for whether real-time information is available\
-                      \ for this service. Note that even if this says the service\
-                      \ is real-time, this does not mean the `startTime` is real-time."
+                    description: "Whether there's real-time information for this service. `IS_REAL_TIME` means that stops in `shapes` have `realTimeArrival` or `realTimeDeparture`. `CAPABLE` means that the service can have real-time, but this response has none for its stops: ask `latest.json` for it."
                     enum:
                     - IS_REAL_TIME
                     - CAPABLE
@@ -4956,6 +4954,18 @@ components:
         departure:
           type: integer
           description: Departure time from this stop in seconds since 1970.
+        realTimeArrival:
+          type: integer
+          description: |
+            Real-time arrival time at this stop in seconds since 1970. Only in `service.json`, where `arrival` stays the timetabled time.
+
+            Missing when there's no prediction for this stop yet, which can also be the case for stops the vehicle has already passed. Later predictions come with `latest.json`.
+        realTimeDeparture:
+          type: integer
+          description: |
+            Real-time departure time from this stop in seconds since 1970. Only in `service.json`, where `departure` stays the timetabled time.
+
+            Missing when there's no prediction for this stop yet, which can also be the case for stops the vehicle has already passed. Later predictions come with `latest.json`.
         relativeArrival:
           type: integer
           description: Arrival time at this stop in seconds since start of the segment
