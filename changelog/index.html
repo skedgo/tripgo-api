@@ -881,6 +881,20 @@
           </li>
           <li>
             <a
+              href="#2026-12-10"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-12-10</a
+            >
+          </li>
+          <li>
+            <a
+              href="#2026-12-07"
+              class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
+              >2026-12-07</a
+            >
+          </li>
+          <li>
+            <a
               href="#2026-12-05"
               class=" transition-color -ml-px block border-l border-transparent pl-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-900"
               >2026-12-05</a
@@ -1203,8 +1217,15 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>Added:</strong> Stops in <code>service.json</code>, and the stops of a whole-service <code>latest.json</code> response, have a <code>stopSequence</code> that identifies the visit to a stop within its trip. When a service stops somewhere more than once, such as a loop that starts and ends at the same stop, the stop code doesn't tell which visit a real-time prediction is for. Match <code>latest.json</code> stops to <code>service.json</code> stops by <code>stopSequence</code> instead, falling back to <code>stopCode</code> when it's missing. Only compare it for equality. (#26708)</li>
+</ul>
+<h2 id="2026-12-10">2026-12-10<a class="headerlink" href="#2026-12-10" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Fixed:</strong> Real-time works again for operators whose real-time feeds had moved or started redirecting, which made every download fail: ETS in Edmonton (<code>CA_AB_Edmonton</code>), York Region Transit in Toronto (<code>CA_ON_Toronto</code>), SMTD in Springfield (<code>US_IL_Springfield</code>), Chapel Hill Transit in Raleigh (<code>US_NC_Raleigh</code>), Lane Transit District in Salem (<code>US_OR_Salem</code>), RTD in Denver (<code>US_CO_Denver</code>) and Boulder (<code>US_CO_Boulder</code>), Metro in St. Louis (<code>US_MO_SaintLouis</code>), Valley Metro in Phoenix (<code>US_AZ_Phoenix</code>), and the Inner West light rail in Sydney (<code>AU_NSW_Sydney</code>). Applies to each region from its next data update. (#26703)</li>
+</ul>
+<h2 id="2026-12-07">2026-12-07<a class="headerlink" href="#2026-12-07" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Added:</strong> Four new regions in Provence-Alpes-Côte d'Azur: <code>FR_PAC_Marseille</code>, <code>FR_PAC_Toulon</code>, <code>FR_PAC_Nice</code> and <code>FR_PAC_Avignon</code>. Together they cover the area of <code>FR_PAC_RegionSud</code>, which stays available for now but will be removed in the future. They add Réseau Mistral in Toulon and Lignes d'Azur in Nice, both with real-time, and the region's ZOU Express and ZOU Proximité coaches. Applies to each region from its next data update. (#26670)</li>
 <li><strong>Fixed:</strong> <code>routing.json</code> could leave the search day's trip of an infrequent service, such as a bus that runs once a day, out of the results if it departed shortly before a leave-after time or arrived shortly after an arrive-by time. The group still listed the same service on other days. The search day's trip is now included. (#26628)</li>
-<li><strong>Added:</strong> Four new regions in Provence-Alpes-Côte d'Azur: <code>FR_PAC_Marseille</code>, <code>FR_PAC_Toulon</code>, <code>FR_PAC_Nice</code> and <code>FR_PAC_Avignon</code>. Together they cover the area of <code>FR_PAC_RegionSud</code>, which stays available for now but will be removed in the future. They add Réseau Mistral in Toulon and Lignes d'Azur in Nice, both with real-time, and the region's ZOU Express and ZOU Proximité coaches. (#26670)</li>
 </ul>
 <h2 id="2026-12-05">2026-12-05<a class="headerlink" href="#2026-12-05" title="Permanent link">#</a></h2>
 <ul>
