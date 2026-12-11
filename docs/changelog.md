@@ -11,6 +11,8 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 ## Unreleased
 
 - **Added:** Stops in `service.json`, and the stops of a whole-service `latest.json` response, have a `stopSequence` that identifies the visit to a stop within its trip. When a service stops somewhere more than once, such as a loop that starts and ends at the same stop, the stop code doesn't tell which visit a real-time prediction is for. Match `latest.json` stops to `service.json` stops by `stopSequence` instead, falling back to `stopCode` when it's missing. Only compare it for equality. (#26708)
+- **Added:** Stops in `service.json` have `realTimeArrival` and `realTimeDeparture` where there's a real-time prediction for the stop. They sit next to `arrival` and `departure`, which stay the timetabled times, so you can show how late a service is at each stop from this response alone, before the first `latest.json`. Stops without a prediction, such as those the vehicle has already passed, only have the timetabled times. (#26721)
+- **Changed:** `realTimeStatus` in `service.json` is `IS_REAL_TIME` only when its stops have `realTimeArrival` or `realTimeDeparture`. Before, it could say `IS_REAL_TIME` while every stop time was the timetabled one. It's now `CAPABLE` when the service can have real-time but the response has none for its stops, as in regions where predictions come from an operator's own real-time service, such as Leicester (`GB_ENG_Leicester`). Keep calling `latest.json` for those. (#26721)
 
 ## 2026-12-10
 
