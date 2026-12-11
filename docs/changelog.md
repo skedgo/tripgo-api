@@ -11,8 +11,15 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 ## Unreleased
 
 - **Added:** Stops in `service.json`, and the stops of a whole-service `latest.json` response, have a `stopSequence` that identifies the visit to a stop within its trip. When a service stops somewhere more than once, such as a loop that starts and ends at the same stop, the stop code doesn't tell which visit a real-time prediction is for. Match `latest.json` stops to `service.json` stops by `stopSequence` instead, falling back to `stopCode` when it's missing. Only compare it for equality. (#26708)
+
+## 2026-12-10
+
+- **Fixed:** Real-time works again for operators whose real-time feeds had moved or started redirecting, which made every download fail: ETS in Edmonton (`CA_AB_Edmonton`), York Region Transit in Toronto (`CA_ON_Toronto`), SMTD in Springfield (`US_IL_Springfield`), Chapel Hill Transit in Raleigh (`US_NC_Raleigh`), Lane Transit District in Salem (`US_OR_Salem`), RTD in Denver (`US_CO_Denver`) and Boulder (`US_CO_Boulder`), Metro in St. Louis (`US_MO_SaintLouis`), Valley Metro in Phoenix (`US_AZ_Phoenix`), and the Inner West light rail in Sydney (`AU_NSW_Sydney`). Applies to each region from its next data update. (#26703)
+
+## 2026-12-07
+
+- **Added:** Four new regions in Provence-Alpes-Côte d'Azur: `FR_PAC_Marseille`, `FR_PAC_Toulon`, `FR_PAC_Nice` and `FR_PAC_Avignon`. Together they cover the area of `FR_PAC_RegionSud`, which stays available for now but will be removed in the future. They add Réseau Mistral in Toulon and Lignes d'Azur in Nice, both with real-time, and the region's ZOU Express and ZOU Proximité coaches. Applies to each region from its next data update. (#26670)
 - **Fixed:** `routing.json` could leave the search day's trip of an infrequent service, such as a bus that runs once a day, out of the results if it departed shortly before a leave-after time or arrived shortly after an arrive-by time. The group still listed the same service on other days. The search day's trip is now included. (#26628)
-- **Added:** Four new regions in Provence-Alpes-Côte d'Azur: `FR_PAC_Marseille`, `FR_PAC_Toulon`, `FR_PAC_Nice` and `FR_PAC_Avignon`. Together they cover the area of `FR_PAC_RegionSud`, which stays available for now but will be removed in the future. They add Réseau Mistral in Toulon and Lignes d'Azur in Nice, both with real-time, and the region's ZOU Express and ZOU Proximité coaches. (#26670)
 
 ## 2026-12-05
 
