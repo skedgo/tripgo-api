@@ -12,6 +12,7 @@ nav:
   - Reference: /specs/
   - Changelog: changelog.md
   - Enterprise:
+      - Cognito Authentication: enterprise/cognito-authentication.md
       - Push Notifications: enterprise/push.md
       - Trip URLs: enterprise/tripurls.md
       - Bookings: enterprise/bookings-api.md
