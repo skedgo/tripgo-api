@@ -10,6 +10,8 @@ Write for API users: what changed, which endpoint, parameter or field, and wheth
 
 ## Unreleased
 
+- **Changed:** Cognito operations can be controlled through `cognito.options`, including optional profile lookup, user-ID synchronization and token renewal. Move `minimize-private-info` into that object. NEC applications must explicitly enable `app-config.nec-enabled`; Cognito configuration alone no longer enables NEC tickets. Optional Cognito profile/metadata failures no longer interrupt a valid login. (#26803)
+
 - **Added:** `POST /data/user/auth/cognito/{accessToken}` can resolve an existing linked TripGo `userID` without ID or refresh tokens when `X-Cognito-IDToken` is omitted. This operation does not create accounts or sessions and returns HTTP 404 if no linked account exists. Requests with an ID token retain the existing registration and login flow. See [Cognito authentication](enterprise/cognito-authentication.md). (#26803)
 
 - **Changed:** Public bus trips in Darwin (`AU_NT_Darwin`) and Alice Springs (`AU_NT_AliceSprings`) that depart on or after 25 January 2027 cost $1, when NT bus fares return. One fare covers 3 hours of travel from boarding, with free transfers. School students and children under 5 (the `child` concession) and seniors (`senior`) still travel free. Trips departing before then stay free. Trips planned ahead for a date from 25 January already include the fare in `moneyCost`. (#26695)

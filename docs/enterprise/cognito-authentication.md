@@ -39,3 +39,34 @@ This flow can register or link accounts and returns the existing login response,
 ## Server configuration
 
 Access-token-only resolution requires both `issuer` and `clientId` in the application's Cognito configuration. `issuer` is the trusted user pool issuer URL, for example `https://cognito-idp.REGION.amazonaws.com/USER_POOL_ID`; it is different from the hosted login `domain`. `clientId` must identify the app client used to issue the access token. Missing configuration is a server error. Existing login requests with an ID token do not require the new `issuer` setting.
+
+### Cognito options and NEC
+
+Cognito authentication and NEC ticket generation are configured independently. Enabling Cognito does not enable NEC. Set `app-config.nec-enabled: true` for NEC applications; this selects the NEC ticket generator and requires `X-AbtCustomerId` during ID-token login, independently of metadata synchronization.
+
+```yaml
+app-config:
+  nec-enabled: false
+  cognito:
+    issuer: https://cognito-idp.REGION.amazonaws.com/USER_POOL_ID
+    client-id: APP_CLIENT_ID
+    domain: https://LOGIN_DOMAIN
+    options:
+      minimize-private-info: true
+      user-info-enabled: true
+      sync-user-id-enabled: false
+      refresh-tokens-enabled: false
+```
+
+| Option | When omitted | Behavior |
+| --- | --- | --- |
+| `minimize-private-info` | `true` | Limits copied personal data; email remains available. |
+| `user-info-enabled` | `false` | Enriches signup data during ID-token login using `/oauth2/userInfo`, provided the access token includes `openid`. Returned attributes depend on scopes and app-client read permissions. |
+| `sync-user-id-enabled` | Enabled when `region` and `metadata-user-id` are configured | Reads/writes the TripGo user ID attribute with `GetUser` / `UpdateUserAttributes`. Requires the token scope `aws.cognito.signin.user.admin` and the appropriate attribute permissions. |
+| `refresh-tokens-enabled` | `true` | Permits refreshing stored tokens when they expire and a refresh token is available. If disabled, expired tokens require login again. |
+
+Options use nullable booleans so missing values can be inherited while explicit `false` values override parent settings. The flags permit operations; they do not grant Cognito permissions. Disabled operations are skipped, and scope checks avoid calls for tokens lacking the required scope. Failures of optional profile enrichment and user-ID synchronization do not fail an otherwise valid login. Authentication validation remains mandatory.
+
+Profile enrichment feeds the existing signup flow: it does not introduce a general overwrite of existing account profile fields. The access-token-only resolution path remains read-only and does not perform profile enrichment or metadata synchronization.
+
+Before deployment, migrate NEC apps (or their shared configuration parent) to `nec-enabled: true`. Move `cognito.minimize-private-info` to `cognito.options.minimize-private-info`; the old location is no longer read. Existing apps that configured it as `true` retain that behavior through the default even before moving it. Other operation defaults retain the preceding behavior, including metadata synchronization based on the presence of its configuration.
